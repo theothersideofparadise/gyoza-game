@@ -1,1 +1,50 @@
-[]
+[
+  {
+    "name": "收工 DJ",
+    "intro": "放完最後一首歌的駐場 DJ",
+    "budget": 120,
+    "wants": ["酸辣湯", "招牌鍋貼"],
+    "hates": null,
+    "days": [3, 5],
+    "count": 6,
+    "lines": {
+      "bought": "湯一下肚，耳鳴都好了。",
+      "hated_on_menu": "這味道太衝，先不了。",
+      "not_on_menu": "沒熱湯？那我去超商。",
+      "sold_out": "湯沒了？那我直接等車。",
+      "too_expensive": "今晚錢都花在吧台了。"
+    }
+  },
+  {
+    "name": "派對後的女孩",
+    "intro": "跳到妝都花了的派對女孩",
+    "budget": 100,
+    "wants": ["紅茶", "玉米鍋貼"],
+    "hates": "韭菜鍋貼",
+    "days": [2, 4],
+    "count": 5,
+    "lines": {
+      "bought": "熱紅茶好暖，酒醒一半了。",
+      "hated_on_menu": "韭菜味太重，等等還要見人。",
+      "not_on_menu": "沒紅茶喔？那我繼續吹風。",
+      "sold_out": "紅茶賣完了，好吧算了。",
+      "too_expensive": "這價錢夠我搭計程車了。"
+    }
+  },
+  {
+    "name": "等首班車的舞客",
+    "intro": "跳了一整晚、在等首班車",
+    "budget": 150,
+    "wants": ["韭菜鍋貼", "豆漿"],
+    "hates": null,
+    "days": [1, 3, 5],
+    "count": 4,
+    "lines": {
+      "bought": "吃飽了，首班車應該快來了。",
+      "hated_on_menu": "這個不行，我還是走吧。",
+      "not_on_menu": "沒有韭菜的？那我去等車。",
+      "sold_out": "賣完了？那只好空肚子等車。",
+      "too_expensive": "跳了一整晚，錢包也空了。"
+    }
+  }
+]
