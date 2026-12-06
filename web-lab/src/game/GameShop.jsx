@@ -8,6 +8,7 @@ import { DAYS, DAILY_CAPACITY, MAX_SLOTS, PROMO_OPTIONS } from './config.js';
 import { getDayData } from './days.js';
 import { newGame, simulateDay, summarize, isFinished } from './engine.js';
 import { validatePlan, planCost, formatMoney } from './validatePlan.js';
+import { NEW_POT, capacityOf, whyCannotBuy, buyNewPot } from './rules/upgrade.js';
 import { validateCustomers } from './validateCustomers.js';
 import { PACKS } from './packs.js';
 import './game.css';
@@ -163,7 +164,7 @@ function PackPicker({ packId, setPackId, locked, importedPack, onImport, packErr
   );
 }
 
-function PlanForm({ draft, setDraft, promoCost, setPromoCost, cash }) {
+function PlanForm({ draft, setDraft, promoCost, setPromoCost, cash, capacity }) {
   const plan = draftToPlan(draft, promoCost);
   const { stockCost, total } = planCost(plan);
   const totalQty = plan.items.reduce((s, i) => s + (Number.isFinite(i.qty) ? i.qty : 0), 0);
@@ -176,7 +177,7 @@ function PlanForm({ draft, setDraft, promoCost, setPromoCost, cash }) {
     <section className="gs-card">
       <h3>今日決定</h3>
       <p className="gs-hint">
-        最多上架 {MAX_SLOTS} 樣（已選 {plan.items.length} 樣）・合計份數 {totalQty}／{DAILY_CAPACITY}
+        最多上架 {MAX_SLOTS} 樣（已選 {plan.items.length} 樣）・合計份數 <span data-testid="capacity">{totalQty}／{capacity}</span>
       </p>
       <div className="gs-dishes">
         {MENU.map((dish) => {
@@ -371,6 +372,7 @@ export default function GameShop({ onProgress }) {
   const [shown, setShown] = useState(0);
   const [jumpDay, setJumpDay] = useState(1);
   const [notice, setNotice] = useState('');
+  const [shopOpen, setShopOpen] = useState(false);
 
   const pack = packId === 'imported' ? importedPack : PACKS.find((p) => p.id === packId)?.data;
   const packCheck = useMemo(() => validateCustomers(pack ?? []), [pack]);
@@ -381,7 +383,8 @@ export default function GameShop({ onProgress }) {
       : packCheck.errors;
 
   const plan = draftToPlan(draft, promoCost);
-  const planErrors = validatePlan(plan, game.cash);
+  const capacity = capacityOf(game);
+  const planErrors = validatePlan(plan, game.cash, capacity);
   const locked = game.history.length > 0 || phase !== 'plan';
   const dayData = isFinished(game) ? null : getDayData(game.day);
 
@@ -416,6 +419,16 @@ export default function GameShop({ onProgress }) {
   function nextDay() {
     setPhase(isFinished(game) ? 'final' : 'plan');
     setReport(null);
+  }
+
+  function buyPot() {
+    const reason = whyCannotBuy(game, phase);
+    if (reason) {
+      setNotice(reason);
+      return;
+    }
+    setGame(buyNewPot(game));
+    setNotice(`買到${NEW_POT.name}了！每日產能變 ${NEW_POT.capacity} 份`);
   }
 
   function restart(options) {
@@ -466,7 +479,8 @@ export default function GameShop({ onProgress }) {
           type="button"
           className="gs-ghost"
           data-testid="upgrade-shop"
-          onClick={() => setNotice('升級商店尚未開放')}
+          aria-expanded={shopOpen}
+          onClick={() => setShopOpen((v) => !v)}
         >
           升級商店
         </button>
@@ -476,6 +490,23 @@ export default function GameShop({ onProgress }) {
           </span>
         )}
       </section>
+
+      {shopOpen && (
+        <section className="gs-card" data-testid="upgrade-panel" aria-label="升級商店">
+          <h3>升級商店</h3>
+          <p>
+            <strong>{NEW_POT.name}</strong>・{formatMoney(NEW_POT.cost)} 元・每日產能 {DAILY_CAPACITY} →{' '}
+            {NEW_POT.capacity} 份（從買的那天到第 {DAYS} 天都有效，每場限買 1 次，只能在開店前買）
+          </p>
+          <p className="gs-hint">現有資金 {formatMoney(game.cash)} 元</p>
+          {game.hasNewPot ? (
+            <p data-testid="upgrade-owned">已購買</p>
+          ) : null}
+          <button type="button" className="gs-primary" data-testid="upgrade-buy" onClick={buyPot}>
+            購買
+          </button>
+        </section>
+      )}
 
       <PackPicker
         packId={packId}
@@ -500,6 +531,7 @@ export default function GameShop({ onProgress }) {
             promoCost={promoCost}
             setPromoCost={setPromoCost}
             cash={game.cash}
+            capacity={capacity}
           />
 
           {planErrors.length > 0 && (
