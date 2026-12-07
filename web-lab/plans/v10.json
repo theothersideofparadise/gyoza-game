@@ -1,0 +1,11 @@
+{
+  "name": "第十版：以 v9 為基礎，(1) 下架韭菜鍋貼、改上酸辣湯 35（v9 每天因討厭韭菜不進門 6～10 位、第2天酸辣湯沒上架 12 位）(2) 玉米鍋貼每天上架，備給 OL／學妹／工程師 (3) 依新菜單重排備貨，第5天 80 份上限內優先毛利高的玉米、招牌，紅茶備 0",
+  "pack": "official",
+  "days": [
+    { "items": [ { "name": "招牌鍋貼", "qty": 18, "price": 60 }, { "name": "酸辣湯", "qty": 6, "price": 35 }, { "name": "玉米鍋貼", "qty": 6, "price": 80 }, { "name": "紅茶", "qty": 16, "price": 25 } ], "promoCost": 0 },
+    { "items": [ { "name": "招牌鍋貼", "qty": 18, "price": 60 }, { "name": "酸辣湯", "qty": 18, "price": 35 }, { "name": "玉米鍋貼", "qty": 11, "price": 80 }, { "name": "紅茶", "qty": 16, "price": 25 } ], "promoCost": 0 },
+    { "items": [ { "name": "招牌鍋貼", "qty": 42, "price": 60 }, { "name": "酸辣湯", "qty": 8, "price": 35 }, { "name": "玉米鍋貼", "qty": 8, "price": 80 }, { "name": "紅茶", "qty": 22, "price": 25 } ], "promoCost": 0 },
+    { "items": [ { "name": "招牌鍋貼", "qty": 27, "price": 60 }, { "name": "酸辣湯", "qty": 9, "price": 35 }, { "name": "玉米鍋貼", "qty": 17, "price": 80 }, { "name": "紅茶", "qty": 24, "price": 25 } ], "promoCost": 0 },
+    { "items": [ { "name": "招牌鍋貼", "qty": 30, "price": 60 }, { "name": "酸辣湯", "qty": 19, "price": 35 }, { "name": "玉米鍋貼", "qty": 31, "price": 80 }, { "name": "紅茶", "qty": 0, "price": 25 } ], "promoCost": 0 }
+  ]
+}

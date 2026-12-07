@@ -1,0 +1,11 @@
+{
+  "name": "第九版：以 v3 為基礎，(1) 招牌鍋貼 70→60（每天嫌太貴 7～12 位）(2) 招牌鍋貼備貨改為 賣出＋沒買到＋嫌貴客人，其他菜依 suggest 調整（含第4天補缺貨）(3) 第1天韭菜 10→6 拚零報廢",
+  "pack": "official",
+  "days": [
+    { "items": [ { "name": "招牌鍋貼", "qty": 18, "price": 60 }, { "name": "韭菜鍋貼", "qty": 6, "price": 70 }, { "name": "玉米鍋貼", "qty": 0, "price": 80 }, { "name": "紅茶", "qty": 10, "price": 25 } ], "promoCost": 0 },
+    { "items": [ { "name": "招牌鍋貼", "qty": 18, "price": 60 }, { "name": "韭菜鍋貼", "qty": 6, "price": 70 }, { "name": "玉米鍋貼", "qty": 5, "price": 80 }, { "name": "紅茶", "qty": 10, "price": 25 } ], "promoCost": 0 },
+    { "items": [ { "name": "招牌鍋貼", "qty": 39, "price": 60 }, { "name": "韭菜鍋貼", "qty": 8, "price": 70 }, { "name": "玉米鍋貼", "qty": 0, "price": 80 }, { "name": "紅茶", "qty": 13, "price": 25 } ], "promoCost": 0 },
+    { "items": [ { "name": "招牌鍋貼", "qty": 27, "price": 60 }, { "name": "韭菜鍋貼", "qty": 9, "price": 70 }, { "name": "玉米鍋貼", "qty": 8, "price": 80 }, { "name": "紅茶", "qty": 15, "price": 25 } ], "promoCost": 0 },
+    { "items": [ { "name": "招牌鍋貼", "qty": 30, "price": 60 }, { "name": "韭菜鍋貼", "qty": 10, "price": 70 }, { "name": "玉米鍋貼", "qty": 21, "price": 80 }, { "name": "紅茶", "qty": 17, "price": 25 } ], "promoCost": 0 }
+  ]
+}

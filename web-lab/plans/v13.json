@@ -1,0 +1,11 @@
+{
+  "name": "第十三版：以 v12 為基礎，(1) 第1天宣傳費 0→200，份數依 +20% 來客補足 (2) 第2天宣傳費 0→200，份數同步補足（兩天產能都還有空）(3) 第3、4天玉米鍋貼 80→85（OL 85+35=120 仍買得起紅茶；試算預估這兩天滿意仍 ≥30%，星等維持 5）",
+  "pack": "official",
+  "days": [
+    { "items": [ { "name": "招牌鍋貼", "qty": 22, "price": 60 }, { "name": "酸辣湯", "qty": 7, "price": 45 }, { "name": "玉米鍋貼", "qty": 7, "price": 80 }, { "name": "紅茶", "qty": 19, "price": 35 } ], "promoCost": 200 },
+    { "items": [ { "name": "招牌鍋貼", "qty": 21, "price": 60 }, { "name": "酸辣湯", "qty": 21, "price": 35 }, { "name": "玉米鍋貼", "qty": 13, "price": 80 }, { "name": "紅茶", "qty": 19, "price": 35 } ], "promoCost": 200 },
+    { "items": [ { "name": "招牌鍋貼", "qty": 42, "price": 60 }, { "name": "酸辣湯", "qty": 8, "price": 45 }, { "name": "玉米鍋貼", "qty": 8, "price": 85 }, { "name": "紅茶", "qty": 22, "price": 35 } ], "promoCost": 0 },
+    { "items": [ { "name": "招牌鍋貼", "qty": 27, "price": 60 }, { "name": "酸辣湯", "qty": 9, "price": 45 }, { "name": "玉米鍋貼", "qty": 17, "price": 85 }, { "name": "紅茶", "qty": 24, "price": 35 } ], "promoCost": 0 },
+    { "items": [ { "name": "招牌鍋貼", "qty": 17, "price": 90 }, { "name": "酸辣湯", "qty": 23, "price": 45 }, { "name": "玉米鍋貼", "qty": 23, "price": 100 }, { "name": "豆漿", "qty": 17, "price": 35 } ], "promoCost": 0 }
+  ]
+}
