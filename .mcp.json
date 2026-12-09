@@ -1,9 +1,21 @@
 {
   "//": "專案層 MCP 設定。用 Claude Code 打開這個資料夾時會問你是否啟用；啟用後輸入 /mcp 應該看到 chrome-devtools。它讓 AI 能自己打開 http://localhost:5180、操作遊戲、讀 console、截圖。",
+  "//version": "版本固定為 1.15.0，讓全班工具行為一致；要升級時改這裡的版本號並重新測試。",
+  "//browser": "預設使用 Google Chrome。沒裝 Chrome（例如只有 Brave 或 Edge）的人，不要改這個檔，改在自己電腦執行：claude mcp add chrome-devtools --scope local -- npx -y chrome-devtools-mcp@1.15.0 --executablePath \"瀏覽器 exe 的完整路徑\"。注意：local 設定會蓋過本檔，本檔之後的修改要記得同步過去。",
+  "//memory": "Memory MCP：把 AI 記住的事存成知識圖譜。MEMORY_FILE_PATH 必須是絕對路徑：填相對路徑會存進 npm 快取，清快取就消失。目前是這台電腦的路徑，換電腦要改；存放的資料夾必須已存在。",
   "mcpServers": {
     "chrome-devtools": {
+      "type": "stdio",
       "command": "npx",
-      "args": ["chrome-devtools-mcp@latest"]
+      "args": ["-y", "chrome-devtools-mcp@1.15.0"]
+    },
+    "memory": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-memory@2.2.3"],
+      "env": {
+        "MEMORY_FILE_PATH": "C:/Users/NTPU/Documents/第十二單元、Launch Day：產品發表日／第十三單元、AI 品牌營運實戰：控制塔、異常處理與成果交接／第十四單元、AI 個人知識發布課：用 NotebookLM、Codex 與 Hexo 打造個人 Blog/D4教材/ai-course-gyoza-game-main/.claude/memory.jsonl"
+      }
     }
   }
 }

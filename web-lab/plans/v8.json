@@ -1,0 +1,11 @@
+{
+  "name": "第八版：以 v7 為基礎，第 4 天韭菜鍋貼換成酸辣湯 9 份、第 4 天玉米鍋貼 10→17、第 4 天紅茶 15→24",
+  "pack": "official",
+  "days": [
+    { "items": [ { "name": "招牌鍋貼", "qty": 10, "price": 70 }, { "name": "韭菜鍋貼", "qty": 6, "price": 70 }, { "name": "玉米鍋貼", "qty": 0, "price": 80 }, { "name": "紅茶", "qty": 10, "price": 25 } ], "promoCost": 0 },
+    { "items": [ { "name": "招牌鍋貼", "qty": 10, "price": 70 }, { "name": "酸辣湯", "qty": 16, "price": 35 }, { "name": "玉米鍋貼", "qty": 10, "price": 80 }, { "name": "紅茶", "qty": 14, "price": 25 } ], "promoCost": 0 },
+    { "items": [ { "name": "招牌鍋貼", "qty": 26, "price": 70 }, { "name": "韭菜鍋貼", "qty": 10, "price": 70 }, { "name": "玉米鍋貼", "qty": 0, "price": 80 }, { "name": "紅茶", "qty": 12, "price": 25 } ], "promoCost": 0 },
+    { "items": [ { "name": "招牌鍋貼", "qty": 15, "price": 70 }, { "name": "酸辣湯", "qty": 9, "price": 35 }, { "name": "玉米鍋貼", "qty": 17, "price": 80 }, { "name": "紅茶", "qty": 24, "price": 25 } ], "promoCost": 0 },
+    { "items": [ { "name": "招牌鍋貼", "qty": 17, "price": 70 }, { "name": "酸辣湯", "qty": 23, "price": 35 }, { "name": "玉米鍋貼", "qty": 31, "price": 80 }, { "name": "紅茶", "qty": 9, "price": 25 } ], "promoCost": 0 }
+  ]
+}

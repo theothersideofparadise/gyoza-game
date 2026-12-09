@@ -17,7 +17,8 @@ export function planCost(plan) {
   return { stockCost, total: stockCost + (plan.promoCost || 0) };
 }
 
-export function validatePlan(plan, cash) {
+// capacity：今天的每日產能（買了新鍋子是 90），不給就用規則書的 80
+export function validatePlan(plan, cash, capacity = DAILY_CAPACITY) {
   const errors = [];
   const items = plan.items;
 
@@ -45,8 +46,8 @@ export function validatePlan(plan, cash) {
     }
   }
 
-  if (totalQty > DAILY_CAPACITY) {
-    errors.push(`今天合計 ${totalQty} 份，超過每日產能 ${DAILY_CAPACITY} 份`);
+  if (totalQty > capacity) {
+    errors.push(`今天合計 ${totalQty} 份，超過每日產能 ${capacity} 份`);
   }
 
   const promoOk = PROMO_OPTIONS.some((p) => p.cost === plan.promoCost);

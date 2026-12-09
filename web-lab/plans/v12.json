@@ -1,0 +1,11 @@
+{
+  "name": "第十二版：以 v11 為基礎，只改第5天（最後一天產能 80 份不夠、星等不再影響來客）：(1) 定價拉到客人預算上限：招牌 60→90、玉米 80→100、酸辣湯 45 (2) 紅茶換成豆漿 35（學生／學妹的第二順位）(3) 依每份毛利重排 80 份：招牌17、玉米23、酸辣湯23、豆漿17",
+  "pack": "official",
+  "days": [
+    { "items": [ { "name": "招牌鍋貼", "qty": 18, "price": 60 }, { "name": "酸辣湯", "qty": 6, "price": 45 }, { "name": "玉米鍋貼", "qty": 6, "price": 80 }, { "name": "紅茶", "qty": 16, "price": 35 } ], "promoCost": 0 },
+    { "items": [ { "name": "招牌鍋貼", "qty": 18, "price": 60 }, { "name": "酸辣湯", "qty": 18, "price": 35 }, { "name": "玉米鍋貼", "qty": 11, "price": 80 }, { "name": "紅茶", "qty": 16, "price": 35 } ], "promoCost": 0 },
+    { "items": [ { "name": "招牌鍋貼", "qty": 42, "price": 60 }, { "name": "酸辣湯", "qty": 8, "price": 45 }, { "name": "玉米鍋貼", "qty": 8, "price": 80 }, { "name": "紅茶", "qty": 22, "price": 35 } ], "promoCost": 0 },
+    { "items": [ { "name": "招牌鍋貼", "qty": 27, "price": 60 }, { "name": "酸辣湯", "qty": 9, "price": 45 }, { "name": "玉米鍋貼", "qty": 17, "price": 80 }, { "name": "紅茶", "qty": 24, "price": 35 } ], "promoCost": 0 },
+    { "items": [ { "name": "招牌鍋貼", "qty": 17, "price": 90 }, { "name": "酸辣湯", "qty": 23, "price": 45 }, { "name": "玉米鍋貼", "qty": 23, "price": 100 }, { "name": "豆漿", "qty": 17, "price": 35 } ], "promoCost": 0 }
+  ]
+}
